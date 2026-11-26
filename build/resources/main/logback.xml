@@ -1,4 +1,0 @@
-<configuration>
-    <!-- Silence LTSmin outputs below log level WARN -->
-    <logger name="net.automatalib.modelchecker.ltsmin" level="WARN" />
-</configuration>

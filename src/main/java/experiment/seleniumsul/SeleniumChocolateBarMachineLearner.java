@@ -34,7 +34,7 @@ public class SeleniumChocolateBarMachineLearner {
         // get project path
         Path project_path=Paths.get(new File("").getAbsolutePath());
         // install chromedriver in the webdriver/ folder in your project
-        String chromeDriverLocation = project_path.toString() + "/webdriver/chromedriver";
+        String chromeDriverLocation = project_path.toString() + "/webdriver/chromedriver.exe";
         System.setProperty("webdriver.chrome.driver",chromeDriverLocation);
         WebDriver driver = new ChromeDriver();
 
