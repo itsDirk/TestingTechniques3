@@ -1,0 +1,15 @@
+digraph g {
+
+	s0 [shape="circle" label="0"];
+	s1 [shape="circle" label="1"];
+	s0 -> s1 [label="a / x"];
+	s0 -> s1 [label="b / y"];
+	s0 -> s0 [label="c / z"];
+	s1 -> s1 [label="a / z"];
+	s1 -> s1 [label="b / y"];
+	s1 -> s1 [label="c / z"];
+
+__start0 [label="" shape="none" width="0" height="0"];
+__start0 -> s0;
+
+}
