@@ -1,16 +1,28 @@
 # Chocolate bar machine
 
 ## Question 1
-1. We take L* as basis for the comparison which completed learning the model after 3 counterexamples
-2. L# takes less membership queries but more equivalence queries compared to L#
-3. RivestShapire has very similar performance to L#, but does seem to take a couple less membership queries, which might be as a result of different answers to the equivalence queries
+We test them on the following inputs: 
+- 10ct, 10ct, 10ct, 10ct, 10ct
+- 5ct, 5ct, 5ct, 5ct, 5ct, 5ct, 5ct, 5ct
+- 5ct, 10ct, 10ct, 10ct, 10ct, snickers, mars, mars
+
+|method|g0|g1|g2|g3|learned states|
+|--|--|--|--|--|--|
+|L*|125/400|328/1494|811/4747|1396/9540|11|
+|L#|5/5|27/144|66/421|92/634|10|
+|riv|5/5|56/271|131/848|220/1554|10|
+|TTT|5/5|93/389|176/758|247/1242|10|
+
+1. We take L* as basis for the comparison, which completed learning the model after 3 counterexamples
+2. Running L# requires less membership queries than L*, but more equivalence queries
+3. RivestShapire has similar performance to L#, but does seem to take a few less membership queries, which might be the result of different answers to the equivalence queries
 4. TTT also performs similar to L# in terms of membership queries, but yields a significantly different hypothesis
 
 ## Question 2
 We chose L* because it was the first learning method, afterward the choice was not necessarily bad as it seemed to require a lower amount of counter examples
 
 ## Question 3
-11 total states correspond to all values and one for the 2 different states of *35ct* (can add more money or not)
+11 total states correspond to all values and one for the 2 different states of *35ct*. One can still insert more coins, but this doesn't affect the result.
 
 ## Question 4
 ## Question 5
@@ -19,8 +31,10 @@ We chose L* because it was the first learning method, afterward the choice was n
 # Bounded Retransmission Protocol
 
 ## Question 7
-With some educated guesswork, we found that using a `chanceOfResetting=0.2` and a `numberOfSymbols=75000`, we could consistently find all necessary output symbols with a minimal amount of overshooting.
+With some educated guesswork, we found that using a `chanceOfResetting=0.2` and a `numberOfSymbols=75000`, we could consistently find all necessary output symbols for most implementations with a minimal amount of overshooting.
+
 ## Question 8
+We found that matter 
 ## Question 9
 ## Question 10
 
