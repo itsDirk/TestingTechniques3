@@ -34,7 +34,7 @@ We chose L* because it was the first learning method, afterward the choice was n
 With some educated guesswork, we found that using a `chanceOfResetting=0.2` and a `numberOfSymbols=75000`, we could consistently find all necessary output symbols for most implementations with a minimal amount of overshooting.
 
 ## Question 8
-We found that matter 
+We found that no matter the parameter size, we were never able to learn the 5th implementation completely as we would always miss `OCONF_2 `.
 ## Question 9
 ## Question 10
 
