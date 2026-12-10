@@ -32,7 +32,8 @@ public class ExampleExperiment {
     public static void main(String [] args) throws IOException {
 
         // create the input alphabet
-        Collection<String> inputs = ImmutableSet.of("a", "b", "c");
+        // Collection<String> inputs = ImmutableSet.of("a", "b", "c");
+        Collection<String> inputs = ImmutableSet.of("IACK", "IREQ_0_0_0", "IREQ_0_0_1", "IREQ_0_1_0", "IREQ_0_1_1", "IREQ_1_0_0", "IREQ_1_0_1", "IREQ_1_1_0", "IREQ_1_1_1", "ISENDFRAME", "ITIMEOUT");
         Alphabet<String> inputAlphabet = new GrowingMapAlphabet<String>(inputs);
 
         // Load the actual SUL-class
