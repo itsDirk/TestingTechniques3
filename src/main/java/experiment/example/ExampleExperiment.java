@@ -5,6 +5,8 @@ import learner.experiment.ControlledExperiment;
 import learner.factory.EquivalenceOracleFactory;
 import learner.factory.LearningAlgorithmFactory;
 import learner.monitoredsul.MonitoredSUL;
+import learner.sul.SocketSUL;
+
 import com.google.common.collect.ImmutableSet;
 import de.learnlib.algorithm.LearningAlgorithm;
 import de.learnlib.oracle.EquivalenceOracle;
@@ -15,6 +17,7 @@ import net.automatalib.automaton.transducer.MealyMachine;
 import net.automatalib.word.Word;
 
 import java.io.IOException;
+import java.net.InetAddress;
 import java.util.Collection;
 
 /**
@@ -36,7 +39,8 @@ public class ExampleExperiment {
         // For a SUL over a socket, use the SocketSUL-class
         // You can also program an own SUL-class if you extend SUL<String,String> (or SUL<S,T> in
         // general, with S and T the input and output types - but this class assumes strings)
-        SUL<String,String> sul = new ExampleSUL();
+        // SUL<String,String> sul = new ExampleSUL();
+        SUL<String,String> sul = new SocketSUL(InetAddress.getLoopbackAddress(), 7892, true, "reset");
 
         // monitor the sul for determinism and counting inputs and resets
         MonitoredSUL<String,String> monitoredSul;
