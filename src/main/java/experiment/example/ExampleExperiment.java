@@ -57,7 +57,7 @@ public class ExampleExperiment {
         // choose a specify type of equivalence oracle and tune some params in the factory for the chosen equivalence oracle
         equivalenceOracleFactory.method=EquivalenceMethod.RandomWalk;
         equivalenceOracleFactory.randomWalk_chanceOfResetting=0.2;
-        //equivalenceOracleFactory.randomWalk_numberOfSymbols=1000;
+        equivalenceOracleFactory.randomWalk_numberOfSymbols=75000;
 
 
         // run ControlledExperiment for detailed statistics, runSimpleExperiment for just the result
