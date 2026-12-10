@@ -20,7 +20,18 @@ L* because it was the first one, afterwards the choice was not nessiserly bad as
 <h3>Q3</h3>
 eleven states coresponding to all values and one for the 2 diffrent states of 35ct (can add more money or not)
 <h3>Q4</h3>
+We have chosen to use L# as it seems to have the lowest amount of symbols used to learn the model in practice as seen in question 1.
 <h3>Q5</h3>
+
+|method|counterexample|membership queries|symbols|learned states|time(s)|
+|--|--|--|--|--|--|
+|Random walk|5| 144|1269|10|144.84|
+|Wmethod|
+|Wpmethod|
+
+
 <h3>Q6</h3>
+
+random walk is better as it reaches a reasonable result in a reasonable time.
 <h2>Section 2</h2>
 
