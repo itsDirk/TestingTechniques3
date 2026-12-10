@@ -19,6 +19,7 @@ We chose L* because it was the first learning method, afterward the choice was n
 # Bounded Retransmission Protocol
 
 ## Question 7
+With some educated guesswork, we found that using a `chanceOfResetting=0.2` and a `numberOfSymbols=75000`, we could consistently find all necessary output symbols with a minimal amount of overshooting.
 ## Question 8
 ## Question 9
 ## Question 10
