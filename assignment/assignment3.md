@@ -36,5 +36,13 @@ With some educated guesswork, we found that using a `chanceOfResetting=0.2` and 
 ## Question 8
 We found that no matter the parameter size, we were never able to learn the 5th implementation completely as we would always miss `OCONF_2 `.
 ## Question 9
+| Manufacturer implementation | Equal to reference model? | Counterexample (if unequal) | Expected output | Found output |
+|---|---|---|---|---|
+| BRP_implementation1 | No | `IREQ_0_0_0 ITIMEOUT` | `OFRAME_1_0_0_0 OFRAME_1_0_0_0` | `OFRAME_1_0_0_0 OFRAME_1_0_1_0` |
+| BRP_implementation2 | No | `IREQ_0_0_0 ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT` | `OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0` | `OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OCONF_0` |
+| BRP_implementation3 | Yes | N/A | N/A | N/A |
+| BRP_implementation4 | No | `IREQ_0_0_0 IACK IACK` | `OFRAME_1_0_0_0 OFRAME_0_0_1_0 OFRAME_0_1_0_0` | `OFRAME_1_0_0_0 OFRAME_0_0_1_0 OFRAME_1_0_0_0` |
+| BRP_implementation5 | No | `IREQ_0_0_0 ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT` | `OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OCONF_0` | `OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0` |
+| BRP_implementation6 | No | `IREQ_1_1_0 IACK IACK` (hypothesis0)<br>`IREQ_0_0_1 IACK IACK` (hypotheses1/2) | `OFRAME_1_0_0_1 OFRAME_0_0_1_1 OFRAME_0_1_0_0`<br>`OFRAME_1_0_0_0 OFRAME_0_0_1_0 OFRAME_0_1_0_1` | `OFRAME_1_0_0_1 OFRAME_0_0_1_1 OFRAME_0_1_0_1`<br>`OFRAME_1_0_0_0 OFRAME_0_0_1_0 OFRAME_0_1_0_0` |
 ## Question 10
 
