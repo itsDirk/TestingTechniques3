@@ -6,12 +6,12 @@ We test them on the following inputs:
 - 5ct, 5ct, 5ct, 5ct, 5ct, 5ct, 5ct, 5ct
 - 5ct, 10ct, 10ct, 10ct, 10ct, snickers, mars, mars
 
-|method|g0|g1|g2|g3|learned states|
-|--|--|--|--|--|--|
-|L*|125/400|328/1494|811/4747|1396/9540|11|
-|L#|5/5|27/144|66/421|92/634|10|
-|riv|5/5|56/271|131/848|220/1554|10|
-|TTT|5/5|93/389|176/758|247/1242|10|
+| Method | g0      | g1       | g2       | g3        | Learned states |
+| ------ | ------- | -------- | -------- | --------- | -------------- |
+| L*     | 125/400 | 328/1494 | 811/4747 | 1396/9540 | 11             |
+| L#     | 5/5     | 27/144   | 66/421   | 92/634    | 10             |
+| riv    | 5/5     | 56/271   | 131/848  | 220/1554  | 10             |
+| TTT    | 5/5     | 93/389   | 176/758  | 247/1242  | 10             |
 
 1. We take L* as basis for the comparison, which completed learning the model after 3 counterexamples
 2. Running L# requires less membership queries than L*, but more equivalence queries
@@ -25,16 +25,24 @@ We chose L* because it was the first learning method, afterward the choice was n
 11 total states correspond to all values and one for the 2 different states of *35ct*. One can still insert more coins, but this doesn't affect the result.
 
 ## Question 4
-## Question 5
-## Question 6
+We have chosen to use L#, as it seems to have the lowest number of symbols that are required to learn the model in practice, as seen in [question 1](#question-1).
 
+## Question 5
+| Method        | Counterexample | Membership queries | Symbols | Learned states | Time (s) |
+| ------------- | -------------- | ------------------ | ------- | -------------- | -------- |
+| `Random walk` | 5              | 144                | 1269    | 10             | 125.79   |
+| `Wmethod`     | 8              | 30686              | 190588  | 11             | 18598.72 |
+| `Wpmethod`    | 10             | 9202               | 57779   | 11             | 5484.41  |
+## Question 6
+Depending on what is more important, `random walk` or `wpmethod` seem to be the best. `Random walk` has much better time performance, but `wpmethod` actually succeeds in learning the entire model, compared to of just the majority of it. Though this might be solvable by simply altering some of the parameters.
 # Bounded Retransmission Protocol
 
 ## Question 7
-With some educated guesswork, we found that using a `chanceOfResetting=0.2` and a `numberOfSymbols=75000`, we could consistently find all necessary output symbols for most implementations with a minimal amount of overshooting.
+With some educated guesswork, we found that using a `chanceOfResetting=0.2` and a `numberOfSymbols=75000`, we could consistently find all necessary output symbols for most implementations with minimal overshooting.
 
 ## Question 8
-We found that no matter the parameter size, we were never able to learn the 5th implementation completely as we would always miss `OCONF_2 `.
+We found that no matter the parameter size, we were never able to learn the 5th implementation completely as we would always miss `OCONF_2`.
+
 ## Question 9
 | Manufacturer implementation | Equal to reference model? | Counterexample (if unequal) | Expected output | Found output |
 |---|---|---|---|---|
