@@ -1,0 +1,31 @@
+digraph g {
+
+	s0 [shape="circle" label="0"];
+	s1 [shape="circle" label="1"];
+	s2 [shape="circle" label="2"];
+	s3 [shape="circle" label="3"];
+	s0 -> s0 [label="5ct / OK"];
+	s0 -> s1 [label="10ct / OK"];
+	s0 -> s0 [label="mars / NOK"];
+	s0 -> s0 [label="snickers / NOK"];
+	s0 -> s0 [label="twix / NOK"];
+	s1 -> s2 [label="5ct / OK"];
+	s1 -> s2 [label="10ct / OK"];
+	s1 -> s0 [label="mars / OK"];
+	s1 -> s1 [label="snickers / NOK"];
+	s1 -> s1 [label="twix / NOK"];
+	s2 -> s2 [label="5ct / OK"];
+	s2 -> s3 [label="10ct / OK"];
+	s2 -> s0 [label="mars / OK"];
+	s2 -> s2 [label="snickers / NOK"];
+	s2 -> s0 [label="twix / OK"];
+	s3 -> s3 [label="5ct / OK"];
+	s3 -> s3 [label="10ct / OK"];
+	s3 -> s2 [label="mars / OK"];
+	s3 -> s0 [label="snickers / OK"];
+	s3 -> s1 [label="twix / OK"];
+
+__start0 [label="" shape="none" width="0" height="0"];
+__start0 -> s0;
+
+}
