@@ -25,13 +25,14 @@ We have chosen to use L# as it seems to have the lowest amount of symbols used t
 
 |method|counterexample|membership queries|symbols|learned states|time(s)|
 |--|--|--|--|--|--|
-|Random walk|5| 144|1269|10|144.84|
-|Wmethod|
-|Wpmethod|
+|Random walk|5| 144|1269|10|125.79|
+|Wmethod|8|30686|190588|11|18598.72|
+|Wpmethod|10| 9202|57779|11|5484.41|
 
 
 <h3>Q6</h3>
 
-random walk is better as it reaches a reasonable result in a reasonable time.
+Depending on what is more importand random walk or wpmethod seems to be the best. randomwalk has a massivly better time performance, but wp method does learn the entire model instead of just most of it. This might be adjusteble by changing some paremeters tough.
+
 <h2>Section 2</h2>
 
