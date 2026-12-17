@@ -1,0 +1,106 @@
+```
+========== BRP_implementation1 ==========
+
+Comparing BRP_implementation1/hypothesis0.dot with BRP_ref/hypothesis0.dot
+The automata are not equal!
+Counterexample: IREQ_0_0_0 ITIMEOUT
+
+Comparing BRP_implementation1/hypothesis1.dot with BRP_ref/hypothesis1.dot
+The automata are not equal!
+Counterexample: IREQ_0_0_0 ITIMEOUT
+
+Comparing BRP_implementation1/hypothesis2.dot with BRP_ref/hypothesis2.dot
+The automata are not equal!
+Counterexample: IREQ_0_0_0 ITIMEOUT
+Reference model does not exist: hypothesis3.dot
+
+Comparing BRP_implementation1/learnedModel.dot with BRP_ref/learnedModel.dot
+The automata are not equal!
+Counterexample: IREQ_0_0_0 ITIMEOUT
+
+========== BRP_implementation2 ==========
+
+Comparing BRP_implementation2/hypothesis0.dot with BRP_ref/hypothesis0.dot
+The automata are equal!
+
+Comparing BRP_implementation2/hypothesis1.dot with BRP_ref/hypothesis1.dot
+The automata are equal!
+
+Comparing BRP_implementation2/hypothesis2.dot with BRP_ref/hypothesis2.dot
+The automata are not equal!
+Counterexample: IREQ_0_0_0 ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT
+Reference model does not exist: hypothesis3.dot
+
+Comparing BRP_implementation2/learnedModel.dot with BRP_ref/learnedModel.dot
+The automata are not equal!
+Counterexample: IREQ_0_0_0 ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT
+
+========== BRP_implementation3 ==========
+
+Comparing BRP_implementation3/hypothesis0.dot with BRP_ref/hypothesis0.dot
+The automata are equal!
+
+Comparing BRP_implementation3/hypothesis1.dot with BRP_ref/hypothesis1.dot
+The automata are equal!
+
+Comparing BRP_implementation3/hypothesis2.dot with BRP_ref/hypothesis2.dot
+The automata are equal!
+Reference model does not exist: hypothesis3.dot
+
+Comparing BRP_implementation3/learnedModel.dot with BRP_ref/learnedModel.dot
+The automata are equal!
+
+========== BRP_implementation4 ==========
+
+Comparing BRP_implementation4/hypothesis0.dot with BRP_ref/hypothesis0.dot
+The automata are not equal!
+Counterexample: IREQ_0_0_0 IACK IACK
+
+Comparing BRP_implementation4/hypothesis1.dot with BRP_ref/hypothesis1.dot
+The automata are not equal!
+Counterexample: IREQ_0_0_0 IACK IACK
+
+Comparing BRP_implementation4/hypothesis2.dot with BRP_ref/hypothesis2.dot
+The automata are not equal!
+Counterexample: IREQ_0_0_0 IACK IACK
+Reference model does not exist: hypothesis3.dot
+
+Comparing BRP_implementation4/learnedModel.dot with BRP_ref/learnedModel.dot
+The automata are not equal!
+Counterexample: IREQ_0_0_0 IACK IACK
+
+========== BRP_implementation5 ==========
+
+Comparing BRP_implementation5/hypothesis0.dot with BRP_ref/hypothesis0.dot
+The automata are equal!
+
+Comparing BRP_implementation5/hypothesis1.dot with BRP_ref/hypothesis1.dot
+The automata are equal!
+BRP_implementation5: hypothesis2.dot does not exist. Skipping.
+Reference model does not exist: hypothesis3.dot
+
+Comparing BRP_implementation5/learnedModel.dot with BRP_ref/learnedModel.dot
+The automata are not equal!
+Counterexample: IREQ_0_0_0 ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT
+
+========== BRP_implementation6 ==========
+
+Comparing BRP_implementation6/hypothesis0.dot with BRP_ref/hypothesis0.dot
+The automata are not equal!
+Counterexample: IREQ_1_1_0 IACK IACK
+
+Comparing BRP_implementation6/hypothesis1.dot with BRP_ref/hypothesis1.dot
+The automata are not equal!
+Counterexample: IREQ_0_0_1 IACK IACK
+
+Comparing BRP_implementation6/hypothesis2.dot with BRP_ref/hypothesis2.dot
+The automata are not equal!
+Counterexample: IREQ_0_0_1 IACK IACK
+Reference model does not exist: hypothesis3.dot
+
+Comparing BRP_implementation6/learnedModel.dot with BRP_ref/learnedModel.dot
+The automata are not equal!
+Counterexample: IREQ_0_0_1 IACK IACK
+PS C:\Users\SKIKK\Documents\Master\Testing Techniques\TestingTechniques3> 
+
+```
