@@ -58,4 +58,19 @@ We found that no matter the parameter size, we were never able to learn the 5th 
 # Matrix
 
 ## Question 10
+We used the given property as is, for a single user knocking on a single room:
 
+```text
+[]((input=="roomMembership_user-1_room-1" && output=="invite")
+    -> X(input=="knockRoom_user-1_room-1" -> output=="200"))
+```
+
+The SUL maps the `roomMembership_user-1_room-1` to a query to Synapse's admin room-state endpoint, which returns the user's membership. `knockRoom_user-1_room-1` is mapped to a knock request made by a non-admin test user, which returns some HTTP status code. Before each query, the SUL resets environment by creating an invite-only room and inviting the test user, so that every run can start in the `invite`-state.
+
+We were able to find a counterexample which was replayed on a local instance of Synapse:
+```text
+Inputs : roomMembership_user-1_room-1 knockRoom_user-1_room-1
+Outputs: invite 403
+```
+
+The user here is invited, but knocking returns a 403 instead of a 200. Synapse therefore violates the property and by extension contradicts the state diagram in section 8.5. Given that invited users cannot knock in Matrix, section 8.5.1.1 is followed. 
