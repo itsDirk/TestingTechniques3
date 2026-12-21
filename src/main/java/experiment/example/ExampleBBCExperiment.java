@@ -30,14 +30,17 @@ public class ExampleBBCExperiment {
      */
     public static void main(String [] args) throws IOException {
 
-        // create the input alphabet
-        Collection<String> inputs = ImmutableSet.of("a", "b", "c");
+        // The SUL prepares an invite-only room before each membership query.
+        Collection<String> inputs = ImmutableSet.of(
+                "roomMembership_user-1_room-1",
+                "knockRoom_user-1_room-1");
         Alphabet<String> inputAlphabet = new GrowingMapAlphabet<>(inputs);
 
         // create safety properties encoded as Linear Temporal Logic (LTL) formulas
         Map<String, String> propertyLTLStrings = new HashMap<>();
-        propertyLTLStrings.put("Prop 1", "((input==\"b\") -> X((input==\"b\") -> X(input==\"a\" -> output==\"x\")))");
-        propertyLTLStrings.put("Prop 2", "((input==\"b\") -> X((input==\"b\") -> X(input==\"a\" -> output==\"z\")))");
+        propertyLTLStrings.put("Invited users can knock",
+                "[]((input==\"roomMembership_user-1_room-1\" && output==\"invite\") "
+                        + "-> X(input==\"knockRoom_user-1_room-1\" -> output==\"200\"))");
 
         // define the callback for when a property counterexample is confirmed against the SUL
         Consumer<Pair<String, DefaultQuery<String, Word<String>>>> propertyViolationCallback = (labelCexPair) -> {
@@ -53,7 +56,7 @@ public class ExampleBBCExperiment {
         // For a SUL over a socket, use the SocketSUL-class
         // You can also program an own SUL-class if you extend SUL<String,String> (or SUL<S,T> in
         // general, with S and T the input and output types - but this class assumes strings)
-        SUL<String,String> sul = new ExampleSUL();
+        SUL<String,String> sul = new SynapseKnockingSUL();
 
         // monitor the sul for determinism and counting inputs and resets
         MonitoredSUL<String,String> monitoredSul;

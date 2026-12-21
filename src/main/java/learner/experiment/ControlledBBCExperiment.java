@@ -267,12 +267,12 @@ public class ControlledBBCExperiment {
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace();
             try {
                 Util.produceOutput(ERROR_HYPOTHESIS_FILENAME, learner.getHypothesisModel(), alphabet, true);
             } catch (Exception ne) {
-                ne.printStackTrace();
+                e.addSuppressed(ne);
             }
+            throw new IllegalStateException("Black-box checking experiment failed", e);
         }
     }
 

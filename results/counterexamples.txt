@@ -1,0 +1,8 @@
+
+Timestamp          : 2026-12-21T19:02:34.441Z
+Property           : Invited users can knock
+Hypothesis         : 0
+SUT Counterexample
+  Counterexample   : Query[ε|roomMembership_user-1_room-1 knockRoom_user-1_room-1 / invite 403]
+    Hyp. outputs   : invite 403
+    SUL outputs    : invite 403

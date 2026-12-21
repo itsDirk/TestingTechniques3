@@ -12,6 +12,7 @@ repositories {
 // for versions see gradle/libs.version.toml
 dependencies {
     implementation(libs.com.google.code.findbugs.jsr305)
+    implementation(libs.com.google.code.gson.gson)
     implementation(libs.de.learnlib.distribution.learnlib.distribution)
     implementation(libs.org.seleniumhq.selenium.selenium.java)
     runtimeOnly(libs.ch.qos.logback.logback.classic)
@@ -49,4 +50,11 @@ application {
 //  You can enable this by adding the following:
 tasks.named<JavaExec>("run") {
     standardInput = System.`in`
+}
+
+tasks.register<JavaExec>("runBBC") {
+    group = "application"
+    description = "Run the Synapse knocking black-box checking experiment"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("experiment.example.ExampleBBCExperiment")
 }

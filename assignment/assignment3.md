@@ -55,5 +55,7 @@ We found that no matter the parameter size, we were never able to learn the 5th 
 | `BRP_implementation5`       | No                        | `IREQ_0_0_0 ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT`             | `OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OCONF_0` | `OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0` |
 | `BRP_implementation6`       | No                        | `IREQ_1_1_0 IACK IACK` (hypothesis0)<br>`IREQ_0_0_1 IACK IACK` (hypotheses1/2) | `OFRAME_1_0_0_1 OFRAME_0_0_1_1 OFRAME_0_1_0_0`<br>`OFRAME_1_0_0_0 OFRAME_0_0_1_0 OFRAME_0_1_0_1`    | `OFRAME_1_0_0_1 OFRAME_0_0_1_1 OFRAME_0_1_0_1`<br>`OFRAME_1_0_0_0 OFRAME_0_0_1_0 OFRAME_0_1_0_0`           |
 
+# Matrix
+
 ## Question 10
 
