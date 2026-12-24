@@ -35,3 +35,8 @@ webdriver/*
 hs_err_pid*
 replay_pid*
 
+assignment/assignment3.aux
+assignment/assignment3.log  
+assignment/assignment3.out
+assignment/assignment3.synctex.gz
+

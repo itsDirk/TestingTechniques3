@@ -1,0 +1,111 @@
+\documentclass[a4paper]{article}
+\usepackage[colorlinks=true, urlcolor=blue, linkcolor=blue]{hyperref}
+\usepackage{url}
+\usepackage{soul}
+\usepackage{color}
+\usepackage{float}
+\usepackage[a4paper]{geometry}
+\begin{document}
+	\section{Chocolate bar machine} \label{chocolate-bar-machine}
+	
+	\subsection{Question 1} \label{question-1}
+	We test them on the following inputs: 
+	\begin{itemize}
+		\item 10ct, 10ct, 10ct, 10ct, 10ct
+		\item 5ct, 5ct, 5ct, 5ct, 5ct, 5ct, 5ct, 5ct
+		\item 5ct, 10ct, 10ct, 10ct, 10ct, snickers, mars, mars
+	\end{itemize}
+	
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Method & g0 & g1 & g2 & g3 & Learned states \\
+			\hline
+			L* & 125/400 & 328/1494 & 811/4747 & 1396/9540 & 11 \\
+			L\# & 5/5 & 27/144 & 66/421 & 92/634 & 10 \\
+			riv & 5/5 & 56/271 & 131/848 & 220/1554 & 10 \\
+			TTT & 5/5 & 93/389 & 176/758 & 247/1242 & 10 \\
+			\hline
+		\end{tabular}
+	\end{table}
+	
+	We found the following by using the different learning methods:
+	\begin{enumerate}
+		\item We take L* as basis for the comparison, which completed learning the model after 3 counterexamples
+		\item Running L\# requires less membership queries than L*, but more equivalence queries
+		\item RivestShapire has similar performance to L\#, but does seem to take a few less membership queries, which might be the result of different answers to the equivalence queries
+		\item TTT also performs similar to L\# in terms of membership queries, but yields a significantly different hypothesis
+	\end{enumerate}
+	
+	\subsection{Question 2} \label{question-2}
+	We chose L* because it was the first learning method and seemed the easiest. This was turned out afterwards to not have been a bad choice, as it seemed to require a lower number of counter examples.
+	
+	\subsection{Question 3} \label{question-3}
+	We found that 11 total states correspond to all values and one for the 2 different states of \textit{35ct}. We can still insert more coins, but this doesn't affect the result.
+	
+	\subsection{Question 4} \label{question-4}
+	We have chosen to use L\#, as it seems to have the lowest number of symbols that are required to learn the model in practice, as seen in \hyperref[question-1]{Question 1}.
+	
+	\subsection{Question 5} \label{question-5}
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Method & Counterexample & \shortstack{Membership\\queries} & Symbols & \shortstack{Learned\\states} & Time (s) \\
+			\hline
+			\path`Random walk` & 5 & 144 & 1269 & 10 & 125.79 \\
+			\path`Wmethod` & 8 & 30686 & 190588 & 11 & 18598.72 \\
+			\path`Wpmethod` & 10 & 9202 & 57779 & 11 & 5484.41 \\
+			\hline
+		\end{tabular}
+	\end{table}
+	
+	\subsection{Question 6} \label{question-6}
+	Depending on what is more important, \path`random walk` or \path`wpmethod` seem to be the best. \path`random walk` has much better time performance, but \path`wpmethod` actually succeeds in learning the entire model, unlike \path`random walk` which only seems to learn the majority of it. Though this could be the result of suboptimal parameters.
+	\section{Bounded Retransmission Protocol} \label{bounded-retransmission-protocol}
+	
+	\subsection{Question 7} \label{question-7}
+	With some educated guesswork, we found that using a \path`chanceOfResetting=0.2` and a \path`numberOfSymbols=75000`, we could consistently find all necessary output symbols for most implementations with minimal overshooting.
+	
+	\subsection{Question 8} \label{question-8}
+	We found that no matter the parameter size, we were never able to learn the 5th implementation completely as we would always miss \path`OCONF_2`.
+	
+	\subsection{Question 9} \label{question-9}
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{|c|c|c|c|c|}
+			\hline
+			Manufacturer implementation & Equal to reference model? & Counterexample (if unequal) & Expected output & Found output \\
+			\hline
+			\path`BRP_implementation1` & No & \path`IREQ_0_0_0 ITIMEOUT` & \path`OFRAME_1_0_0_0 OFRAME_1_0_0_0` & \path`OFRAME_1_0_0_0 OFRAME_1_0_1_0` \\
+			\path`BRP_implementation2` & No & \path`IREQ_0_0_0 ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT` & \path`OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0` & \path`OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OCONF_0` \\
+			\path`BRP_implementation3` & Yes & N/A & N/A & N/A \\
+			\path`BRP_implementation4` & No & \path`IREQ_0_0_0 IACK IACK` & \path`OFRAME_1_0_0_0 OFRAME_0_0_1_0 OFRAME_0_1_0_0` & \path`OFRAME_1_0_0_0 OFRAME_0_0_1_0 OFRAME_1_0_0_0` \\
+			\path`BRP_implementation5` & No & \path`IREQ_0_0_0 ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT` & \path`OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OCONF_0` & \path`OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0` \\
+			\path`BRP_implementation6` & No & \shortstack{\path`IREQ_1_1_0 IACK IACK` (hypothesis0)\\\path`IREQ_0_0_1 IACK IACK` (hypotheses1/2)} & \shortstack{\path`OFRAME_1_0_0_1 OFRAME_0_0_1_1 OFRAME_0_1_0_0`\\\path`OFRAME_1_0_0_0 OFRAME_0_0_1_0 OFRAME_0_1_0_1`} & \shortstack{\path`OFRAME_1_0_0_1 OFRAME_0_0_1_1 OFRAME_0_1_0_1`\\\path`OFRAME_1_0_0_0 OFRAME_0_0_1_0 OFRAME_0_1_0_0`} \\
+			\hline
+		\end{tabular}
+	\end{table}
+	
+	\section{Matrix} \label{matrix}
+	
+	\subsection{Question 10} \label{question-10}
+	We used the given property as is, for a single user knocking on a single room:
+	
+	\begin{verbatim}
+		[]((input=="roomMembership_user-1_room-1" && output=="invite")
+		-> X(input=="knockRoom_user-1_room-1" -> output=="200"))
+	\end{verbatim}
+	
+	The SUL maps the \path`roomMembership_user-1_room-1` to a query to Synapse's admin room-state endpoint, which returns the user's membership. \path`knockRoom_user-1_room-1` is mapped to a knock request made by a non-admin test user, which returns some HTTP status code. Before each query, the SUL resets environment by creating an invite-only room and inviting the test user, so that every run can start in the \path`invite`-state.
+	
+	We were able to find a counterexample which was replayed on a local instance of Synapse:
+	\begin{verbatim}
+		Inputs : roomMembership_user-1_room-1 knockRoom_user-1_room-1
+		Outputs: invite 403
+	\end{verbatim}
+	
+	The user here is invited, but knocking returns a 403 instead of a 200. Synapse therefore violates the property and by extension contradicts the state diagram in section 8.5. Given that invited users cannot knock in Matrix, section 8.5.1.1 is followed. 
+	
+\end{document}
