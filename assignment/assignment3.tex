@@ -76,14 +76,14 @@
 		\centering
 		\begin{tabular}{|c|c|c|c|c|}
 			\hline
-			Manufacturer implementation & Equal to reference model? & Counterexample (if unequal) & Expected output & Found output \\
+			Manufacturer implementation & \shortstack{Equal to\\reference\\model?} & \shortstack{Counterexample\\(if unequal)} & \shortstack{Expected\\output} & \shortstack{Found\\output} \\
 			\hline
-			\path`BRP_implementation1` & No & \path`IREQ_0_0_0 ITIMEOUT` & \path`OFRAME_1_0_0_0 OFRAME_1_0_0_0` & \path`OFRAME_1_0_0_0 OFRAME_1_0_1_0` \\
-			\path`BRP_implementation2` & No & \path`IREQ_0_0_0 ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT` & \path`OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0` & \path`OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OCONF_0` \\
+			\path`BRP_implementation1` & No & \shortstack{\path`IREQ_0_0_0`\\\path`ITIMEOUT`} & \shortstack{\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`} & \shortstack{\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_1_0`} \\
+			\path`BRP_implementation2` & No & \shortstack{\path`IREQ_0_0_0`\\\path`ITIMEOUT`\\\path`ITIMEOUT`\\\path`ITIMEOUT`\\\path`ITIMEOUT`\\\path`ITIMEOUT`} & \shortstack{\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`} & \shortstack{\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OCONF_0`} \\
 			\path`BRP_implementation3` & Yes & N/A & N/A & N/A \\
-			\path`BRP_implementation4` & No & \path`IREQ_0_0_0 IACK IACK` & \path`OFRAME_1_0_0_0 OFRAME_0_0_1_0 OFRAME_0_1_0_0` & \path`OFRAME_1_0_0_0 OFRAME_0_0_1_0 OFRAME_1_0_0_0` \\
-			\path`BRP_implementation5` & No & \path`IREQ_0_0_0 ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT ITIMEOUT` & \path`OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OCONF_0` & \path`OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0 OFRAME_1_0_0_0` \\
-			\path`BRP_implementation6` & No & \shortstack{\path`IREQ_1_1_0 IACK IACK` (hypothesis0)\\\path`IREQ_0_0_1 IACK IACK` (hypotheses1/2)} & \shortstack{\path`OFRAME_1_0_0_1 OFRAME_0_0_1_1 OFRAME_0_1_0_0`\\\path`OFRAME_1_0_0_0 OFRAME_0_0_1_0 OFRAME_0_1_0_1`} & \shortstack{\path`OFRAME_1_0_0_1 OFRAME_0_0_1_1 OFRAME_0_1_0_1`\\\path`OFRAME_1_0_0_0 OFRAME_0_0_1_0 OFRAME_0_1_0_0`} \\
+			\path`BRP_implementation4` & No & \shortstack{\path`IREQ_0_0_0`\\\path`IACK IACK`} & \shortstack{\path`OFRAME_1_0_0_0`\\\path`OFRAME_0_0_1_0`\\\path`OFRAME_0_1_0_0`} & \shortstack{\path`OFRAME_1_0_0_0`\\\path`OFRAME_0_0_1_0`\\\path`OFRAME_1_0_0_0`} \\
+			\path`BRP_implementation5` & No & \shortstack{\path`IREQ_0_0_0`\\\path`ITIMEOUT`\\\path`ITIMEOUT`\\\path`ITIMEOUT`\\\path`ITIMEOUT`\\\path`ITIMEOUT`\\\path`ITIMEOUT`} & \shortstack{\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OCONF_0`} & \shortstack{\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_1_0_0_0`} \\
+			\path`BRP_implementation6` & No & \shortstack{\path`IREQ_1_1_0`\\\path`IACK IACK`\\(hypothesis0)\\\path`IREQ_0_0_1`\\\path`IACK IACK`\\(hypotheses1/2)} & \shortstack{\path`OFRAME_1_0_0_1`\\\path`OFRAME_0_0_1_1`\\\path`OFRAME_0_1_0_0`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_0_0_1_0`\\\path`OFRAME_0_1_0_1`} & \shortstack{\path`OFRAME_1_0_0_1`\\\path`OFRAME_0_0_1_1`\\\path`OFRAME_0_1_0_1`\\\path`OFRAME_1_0_0_0`\\\path`OFRAME_0_0_1_0`\\\path`OFRAME_0_1_0_0`} \\
 			\hline
 		\end{tabular}
 	\end{table}
